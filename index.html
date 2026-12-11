@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/smarttv-remote/static/art/smarttv-192.png">
   <link rel="manifest" href="/smarttv-remote/manifest.webmanifest">
   <link rel="stylesheet" href="/smarttv-remote/remote/assets/bf24cf068e278307/tokens.css">
-  <link rel="stylesheet" href="/smarttv-remote/remote/assets/2b98652a0fdd239b/handset.css">
+  <link rel="stylesheet" href="/smarttv-remote/remote/assets/c5a58c083425b3ab/handset.css">
   <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src http: 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <title>smartTV Remote</title>
 </head>
@@ -69,6 +69,14 @@
     <form id="pair-form">
       <button class="primary" type="submit">Connect to TV</button>
     </form>
+    <button type="button" id="scan-qr" data-qr-decoder="/smarttv-remote/remote/assets/9b6b77f63ef5ad5e/jsQR.js" hidden>Scan TV QR code</button>
+    <video id="qr-video" playsinline muted hidden></video>
+    <button type="button" id="scan-cancel" hidden>Cancel scan</button>
+    <p id="scan-status" role="status" hidden></p>
+    <form id="manual-tv-form" hidden>
+      <label>TV address<input id="manual-tv" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="192.168.1.50:8000"></label>
+      <button class="primary" type="submit">Connect to this TV</button>
+    </form>
     <button type="button" id="install-unpaired" aria-haspopup="dialog" aria-controls="install-dialog" hidden>Install app</button>
   </section>
 
@@ -93,8 +101,14 @@
           <button data-command="right" data-key="right" aria-label="Right" title="Right"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
           <button data-command="down" data-key="down" aria-label="Down" title="Down"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
         </div>
-        <div id="touchpad-surface" role="region" aria-label="Touchpad: swipe to move, tap to click, and scroll with two fingers" hidden>
-          <div class="touchpad-hint" aria-hidden="true" title="Two-finger scroll"><svg class="icon"><use href="#i-pad"/></svg></div>
+        <div id="touchpad-wrap" class="touchpad-wrap" hidden>
+          <div id="touchpad-surface" role="region" aria-label="Touchpad: swipe to move, tap to click, and scroll with two fingers or the scroll buttons" hidden>
+            <div class="touchpad-hint" aria-hidden="true" title="Two-finger scroll"><svg class="icon"><use href="#i-pad"/></svg></div>
+          </div>
+          <button type="button" class="touchpad-scroll" id="touchpad-scroll-up" data-touchpad-scroll="up" aria-label="Scroll up" title="Scroll up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+          <button type="button" class="touchpad-scroll" id="touchpad-scroll-down" data-touchpad-scroll="down" aria-label="Scroll down" title="Scroll down"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <button type="button" class="touchpad-scroll" id="touchpad-scroll-left" data-touchpad-scroll="left" aria-label="Scroll left" title="Scroll left"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" class="touchpad-scroll" id="touchpad-scroll-right" data-touchpad-scroll="right" aria-label="Scroll right" title="Scroll right"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
         </div>
       </div>
       <div class="remote-top control-row" role="group" aria-label="Quick controls">
@@ -222,9 +236,9 @@
     </form>
   </dialog>
 
-  <script src="/smarttv-remote/hosted-4cbecf3edb33fba5.js"></script>
-  <script src="/smarttv-remote/remote/assets/ca3e104fb7d0878e/touchpad.js"></script>
+  <script src="/smarttv-remote/hosted-2e4f5c2c262ab6df.js"></script>
+  <script src="/smarttv-remote/remote/assets/81929a2f51f4d4b4/touchpad.js"></script>
   <script src="/smarttv-remote/remote/assets/bf72084f9b517396/gallery-palette.js"></script>
-  <script src="/smarttv-remote/remote/assets/90b7521518eb4728/remote.js"></script>
+  <script src="/smarttv-remote/remote/assets/96e16ed7b36fe29c/remote.js"></script>
 </body>
 </html>
